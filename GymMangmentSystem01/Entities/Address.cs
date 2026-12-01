@@ -3,7 +3,7 @@
     public class Address : BaseEntity
     {
         public int BuildingNumber { get; set; }
-        public string street { get; set; } = default!;
+        public string Street { get; set; } = default!;
         public string City { get; set; } = default!;
 
     }

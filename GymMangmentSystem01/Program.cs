@@ -1,4 +1,5 @@
 using GymMangmentSystem01.Contexts;
+using GymMangmentSystem01.Profiles;
 using GymMangmentSystem01.Repositories.Classes;
 using GymMangmentSystem01.Repositories.Interfaces;
 using GymMangmentSystem01.Services.Classes;
@@ -20,6 +21,10 @@ namespace GymMangmentSystem01
             builder.Services.AddDbContext<GymDbContext> ( options => options.UseSqlServer ( builder.Configuration.GetConnectionString ( "DefaultConnection" ) ) );
             builder.Services.AddScoped<IMemberService , MemberService> ( );
             builder.Services.AddScoped<IMemberRepository , MemberRepository> ( );
+            builder.Services.AddAutoMapper ( opt =>
+            {
+                opt.AddProfile ( new MappingProfile ( ) );
+            } );
 
             // Add services to the container.
             builder.Services.AddControllersWithViews ( );
