@@ -1,8 +1,11 @@
-﻿namespace GymMangmentSystem01.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace GymMangmentSystem01.Entities
 {
     public class Plan : BaseEntity
     {
         public string Name { get; set; }
+
         public int DurationDays { get; set; }
         public decimal Price { get; set; }
         public string Description { get; set; } = default!;

@@ -1,6 +1,8 @@
 using GymMangmentSystem01.Contexts;
 using GymMangmentSystem01.Repositories.Classes;
 using GymMangmentSystem01.Repositories.Interfaces;
+using GymMangmentSystem01.Services.Classes;
+using GymMangmentSystem01.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymMangmentSystem01
@@ -12,9 +14,12 @@ namespace GymMangmentSystem01
             var builder = WebApplication.CreateBuilder(args);
 
             //DI
+            builder.Services.AddScoped<IPlanService , PlanService> ( );
             builder.Services.AddScoped<IPlanRepository , PlanRepository> ( );
             builder.Services.AddScoped<IMembershipRepository , MembershipRepository> ( );
             builder.Services.AddDbContext<GymDbContext> ( options => options.UseSqlServer ( builder.Configuration.GetConnectionString ( "DefaultConnection" ) ) );
+            builder.Services.AddScoped<IMemberService , MemberService> ( );
+            builder.Services.AddScoped<IMemberRepository , MemberRepository> ( );
 
             // Add services to the container.
             builder.Services.AddControllersWithViews ( );
