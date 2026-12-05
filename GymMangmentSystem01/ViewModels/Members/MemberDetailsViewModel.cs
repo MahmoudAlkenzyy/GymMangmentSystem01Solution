@@ -2,7 +2,7 @@
 {
     public class MemberDetailsViewModel : MemberViewModel
     {
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
         public string Address { get; set; } = null!;
         public string? PlanName { get; set; } = null!;
         public string? MembershipStatus { get; set; } = null!;

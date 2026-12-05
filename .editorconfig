@@ -1,0 +1,5 @@
+root = true
+
+[*.{cs,cshtml}]
+csharp_space_before_open_square_brackets = false
+csharp_space_between_square_brackets = false

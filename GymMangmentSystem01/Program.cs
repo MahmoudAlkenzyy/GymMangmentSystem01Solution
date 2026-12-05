@@ -10,7 +10,7 @@ namespace GymMangmentSystem01
 {
     public class Program
     {
-        public static void Main ( string [ ] args )
+        public static void Main ( string[ ] args )
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -21,10 +21,12 @@ namespace GymMangmentSystem01
             builder.Services.AddDbContext<GymDbContext> ( options => options.UseSqlServer ( builder.Configuration.GetConnectionString ( "DefaultConnection" ) ) );
             builder.Services.AddScoped<IMemberService , MemberService> ( );
             builder.Services.AddScoped<IMemberRepository , MemberRepository> ( );
+            builder.Services.AddScoped<IMemberShipService , MembershipServices> ( );
             builder.Services.AddAutoMapper ( opt =>
             {
                 opt.AddProfile ( new MappingProfile ( ) );
             } );
+            builder.Services.AddScoped ( typeof ( IGenericRepository<> ) , typeof ( GenericRepository<> ) );
 
             // Add services to the container.
             builder.Services.AddControllersWithViews ( );

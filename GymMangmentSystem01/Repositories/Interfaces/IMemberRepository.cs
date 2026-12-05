@@ -3,10 +3,9 @@ using System.Linq.Expressions;
 
 namespace GymMangmentSystem01.Repositories.Interfaces
 {
-    public interface IMemberRepository
+    public interface IMemberRepository : IGenericRepository<Member>
     {
-        Task<IEnumerable<Member>> GetAllAysnc ( CancellationToken ct = default );
-        Task<Member?> FirstOrDefaultAsync ( Expression<Func<Member , bool>> predicate , bool tracking = false , CancellationToken ct = default );
-        Task<Member?> GetMemberWithCurrewntOrUpcomingMembershipAsync ( int memberId , DateTime now , CancellationToken ct = default );
+        Task<Member?> GetMemberWithCurrentOrUpcomingMembershipAsync ( int memberId , DateTime now , CancellationToken ct = default );
+
     }
 }

@@ -9,6 +9,8 @@ namespace GymMangmentSystem01.Configrations
         public new void Configure ( EntityTypeBuilder<Member> builder )
         {
             builder.Property ( x => x.CreatedAt ).HasColumnName ( "JoinDate" ).HasDefaultValueSql ( "GetDate()" );
+            builder.Ignore(x => x.CreatedBy);
+
             base.Configure ( builder );
 
         }
