@@ -10,7 +10,7 @@ namespace GymMangmentSystem01
 {
     public class Program
     {
-        public static void Main ( string[ ] args )
+        public static async Task Main ( string[ ] args )
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +33,7 @@ namespace GymMangmentSystem01
 
             var app = builder.Build();
 
+            await app.MigratedAndSeedAsync ( );
             // Configure the HTTP request pipeline.
             if ( !app.Environment.IsDevelopment ( ) )
             {
