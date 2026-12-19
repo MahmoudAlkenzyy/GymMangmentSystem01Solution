@@ -4,11 +4,13 @@ using GymMangmentSystem01.Repositories.Classes;
 using GymMangmentSystem01.Repositories.Interfaces;
 using GymMangmentSystem01.Services.Interfaces;
 using GymMangmentSystem01.ViewModels.Plans;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 
 namespace GymMangmentSystem01.Controllers
 {
+    [Authorize]
     public class PlanController : Controller
     {
         private IPlanService _PlanService;
@@ -30,7 +32,7 @@ namespace GymMangmentSystem01.Controllers
             var plan = await _PlanService.GetPlanViewModelAsync ( id  );
             if ( plan is null )
             {
-                TempData [ "ErrorMessage" ] = "Plan can't be edited.";
+                TempData["ErrorMessage"] = "Plan can't be edited.";
                 return RedirectToAction ( "Index" );
             }
 
@@ -45,12 +47,12 @@ namespace GymMangmentSystem01.Controllers
             var result = await _PlanService.UpdatePlanAsync ( id , updatedPlan , ct );
             if ( !result )
             {
-                TempData [ "ErrorMessage" ] = "Error occurred while updating the plan.";
+                TempData["ErrorMessage"] = "Error occurred while updating the plan.";
                 return RedirectToAction ( nameof ( Index ) );
             }
             else
             {
-                TempData [ "SuccessMessage" ] = "Plan updated successfully.";
+                TempData["SuccessMessage"] = "Plan updated successfully.";
             }
 
             return RedirectToAction ( nameof ( Index ) );
@@ -63,11 +65,11 @@ namespace GymMangmentSystem01.Controllers
             var result = await _PlanService.ToggleStatusAsync ( id , ct );
             if ( result )
             {
-                TempData [ "SuccessMessage" ] = "Plan status updated successfully.";
+                TempData["SuccessMessage"] = "Plan status updated successfully.";
             }
             else
             {
-                TempData [ "ErrorMessage" ] = "Error occurred while updating the plan status.";
+                TempData["ErrorMessage"] = "Error occurred while updating the plan status.";
             }
             return RedirectToAction ( nameof ( Index ) );
         }
